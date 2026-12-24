@@ -1,0 +1,49 @@
+{
+  "name": "Wake up, Dad",
+  "ball": "🍊",
+  "colors": {
+    "wall": "#bfe3e0",
+    "wood": "#c98a4b"
+  },
+  "steps": [
+    {
+      "kind": "ramp",
+      "length": 4,
+      "steep": "medium",
+      "say": "6:59 am. One orange escapes."
+    },
+    {
+      "kind": "dominoes",
+      "count": 9,
+      "size": "medium",
+      "look": "📚",
+      "say": "There goes the bookshelf."
+    },
+    {
+      "kind": "windmill",
+      "look": "🥞",
+      "color": "#f3a712",
+      "say": "Pancakes: flipped."
+    },
+    {
+      "kind": "bucket",
+      "look": "🐟",
+      "color": "#2e86ab",
+      "say": "The fish did not agree to this."
+    },
+    {
+      "kind": "cannon",
+      "look": "☕",
+      "say": "Coffee is ready. Stand back."
+    },
+    {
+      "kind": "stairs",
+      "count": 5,
+      "say": "Heading upstairs. By going down."
+    }
+  ],
+  "finish": {
+    "look": "⏰",
+    "message": "Good morning, Dad!"
+  }
+}

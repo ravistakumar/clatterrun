@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>clatterrun: ask any AI for a chain-reaction machine</title>
+<meta name="description" content="Ask any AI for a chain-reaction machine, press Go, and see if it really works. Free, no account.">
+<meta property="og:title" content="clatterrun: ask any AI for a chain-reaction machine">
+<meta property="og:description" content="Press Go and see if it really works. Free, no account, works with any chatbot.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f7e3b5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f7e3b5'/%3E%3Crect x='6' y='9' width='4' height='17' rx='1' fill='%23c8401a'/%3E%3Crect x='14' y='9' width='4' height='17' rx='1' fill='%232e86ab' transform='rotate(14 16 26)'/%3E%3Crect x='20' y='9' width='4' height='17' rx='1' fill='%2376b041' transform='rotate(34 22 26)'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<canvas id="stage" role="img" aria-label="The machine"></canvas>
+<div id="go">
+  <button id="play">Go!</button>
+  <button id="sound" class="round" aria-pressed="false" aria-label="Turn the sound off"></button>
+</div>
+<nav id="shelf" aria-label="Example machines"></nav>
+
+<aside id="panel">
+  <header>
+    <h1>clatterrun</h1>
+    <p>Ask any AI for a chain-reaction machine. Press Go and see if it really works.</p>
+  </header>
+  <section>
+    <h2>1. What should it do?</h2>
+    <div class="switch" role="radiogroup" aria-label="Start new or change this machine">
+      <label><input type="radio" name="mode" value="new" checked><span>A new machine</span></label>
+      <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
+    </div>
+    <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
+    <button id="copy" class="main">Copy it for my AI</button>
+    <p class="hint">Now paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+  </section>
+  <section>
+    <h2>2. Bring back the answer</h2>
+    <textarea id="answer" rows="3" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <div id="trouble" role="alert" hidden>
+      <h3></h3>
+      <button id="fix">Copy a fix request for my AI</button>
+      <ul></ul>
+    </div>
+  </section>
+  <section>
+    <h2>3. Send it to someone</h2>
+    <p id="facts" class="hint"></p>
+    <div class="row"><button id="share">Copy a link</button><button id="film">Save a video</button></div>
+  </section>
+</aside>
+<div id="toast" role="status"></div>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "name": "Budget moon landing",
+  "ball": "🧀",
+  "colors": {
+    "wall": "#2c2f4a",
+    "wood": "#9aa1b5"
+  },
+  "steps": [
+    {
+      "kind": "cradle",
+      "count": 5,
+      "look": "🪐",
+      "say": "Align the planets."
+    },
+    {
+      "kind": "stairs",
+      "count": 6,
+      "say": "Countdown: 6, 5, 4, 3, 2, 1."
+    },
+    {
+      "kind": "cannon",
+      "look": "🚀",
+      "say": "We have lift-off."
+    },
+    {
+      "kind": "trampoline",
+      "count": 5,
+      "color": "#f3a712",
+      "say": "Low gravity. Trust us."
+    },
+    {
+      "kind": "cannon",
+      "look": "🚀",
+      "say": "Second stage. Same cannon."
+    },
+    {
+      "kind": "seesaw",
+      "color": "#5cc3c1",
+      "say": "One small step."
+    }
+  ],
+  "finish": {
+    "look": "🌕",
+    "message": "The moon is cheese. Mission complete."
+  }
+}

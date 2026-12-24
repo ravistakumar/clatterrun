@@ -1,0 +1,76 @@
+# clatterrun
+
+**Ask any AI for a chain-reaction machine. Press Go and see if it really works.**
+
+![A ball of yarn bounces down stairs, topples a row of cat dominoes, and ends in a birthday message](docs/demo.gif)
+
+A birthday card where a ball of yarn knocks over twelve cats that play a tune, bounces over trampolines, and opens a gate to the cake. A wake-up call for Dad with flying pancakes. Describe it to ChatGPT, Claude, Gemini or any other chatbot, and clatterrun builds the machine and sets it off.
+
+Nothing in it is a canned animation. Every domino has weight, every ball can miss. The AI only picks the parts and tells the story. clatterrun places the parts, runs real physics, and tries the machine five times with slightly different pushes. If it gets stuck, it says where and why, in a message you can paste back to your AI.
+
+## Make one
+
+1. Open [`clatterrun.html`](clatterrun.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+2. Type your idea and press **Copy it for my AI**. Paste that into your chatbot.
+3. Paste the chatbot's answer back and press **Go!**
+
+Then save it as a video and send it to someone. clatterrun itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+
+![The clatterrun page with a machine that wakes up Dad](docs/page.png)
+
+## Let your AI agent do all of it
+
+You need [Node.js](https://nodejs.org) 20 or newer and a copy of this repository. There is nothing else to install.
+
+**Apps that support MCP** (Claude Desktop, Cursor and many others): add this to the app's MCP settings, with your own path.
+
+```json
+{
+  "mcpServers": {
+    "clatterrun": { "command": "node", "args": ["/path/to/clatterrun/bin/clatterrun.mjs", "mcp"] }
+  }
+}
+```
+
+Then say "make a chain-reaction machine for Maya's birthday". The page lands in a `clatterrun` folder in your home folder.
+
+**Coding agents** (Claude Code, Codex and others that read skills): point the agent at [`skills/clatterrun/SKILL.md`](skills/clatterrun/SKILL.md).
+
+**Scripts:**
+
+```bash
+node bin/clatterrun.mjs make examples/birthday.json
+```
+
+It exits with 0 when the machine works and 1 when the recipe needs changes, and says which. `--json` prints the same as data.
+
+## What a recipe looks like
+
+This is all the AI has to write:
+
+```json
+{
+  "name": "Wake up, Dad",
+  "ball": "🍊",
+  "steps": [
+    { "kind": "ramp", "length": 4, "steep": "medium", "say": "6:59 am. One orange escapes." },
+    { "kind": "dominoes", "count": 9, "look": "📚", "say": "There goes the bookshelf." },
+    { "kind": "windmill", "look": "🥞", "say": "Pancakes: flipped." },
+    { "kind": "cannon", "look": "☕", "say": "Coffee is ready. Stand back." }
+  ],
+  "finish": { "look": "⏰", "message": "Good morning, Dad!" }
+}
+```
+
+There are nine parts: ramp, stairs, dominoes, cradle, trampoline, seesaw, windmill, bucket and cannon. Dominoes can play a tune, and a row that grows can bring down giants. The full format is in the [guide the AI reads](skills/clatterrun/SKILL.md), and there are five machines to start from in [`examples`](examples).
+
+## Good to know
+
+- clatterrun is brand new. Not every idea works the first time. We gave 300 machines made of eight random parts one push each, and 277 ran every step to the end (`node scripts/random.mjs`).
+- Emoji look a little different on each phone and computer.
+- Machines run on the screen. clatterrun doesn't promise that one built from real wood would do the same.
+- If your system is set to reduce motion, the camera stays still and shows the whole machine.
+
+## Licence
+
+[MIT](LICENSE). The machines you make are yours.

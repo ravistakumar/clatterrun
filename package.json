@@ -1,0 +1,15 @@
+{
+  "name": "clatterrun",
+  "version": "0.1.0",
+  "description": "Ask any AI for a chain-reaction machine. Press Go and see if it really works.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ravi Subedi",
+  "bin": { "clatterrun": "bin/clatterrun.mjs" },
+  "engines": { "node": ">=20" },
+  "files": ["bin", "src", "examples", "skills", "clatterrun.html"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/machine.test.mjs test/recipe.test.mjs test/tools.test.mjs"
+  }
+}

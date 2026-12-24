@@ -1,0 +1,41 @@
+{
+  "name": "Tiny beats giant",
+  "ball": "🐜",
+  "colors": {
+    "wall": "#d7e8ba",
+    "wood": "#a9713f"
+  },
+  "steps": [
+    {
+      "kind": "ramp",
+      "length": 3,
+      "steep": "medium",
+      "say": "This ant has a plan."
+    },
+    {
+      "kind": "dominoes",
+      "count": 14,
+      "size": "small",
+      "grow": true,
+      "say": "Each one is only a little bigger."
+    },
+    {
+      "kind": "ramp",
+      "length": 3,
+      "steep": "steep"
+    },
+    {
+      "kind": "dominoes",
+      "count": 5,
+      "size": "giant",
+      "weight": "normal",
+      "look": "🐘",
+      "color": "#9fb0c3",
+      "say": "Excuse me. Coming through."
+    }
+  ],
+  "finish": {
+    "look": "🏆",
+    "message": "Never underestimate an ant."
+  }
+}

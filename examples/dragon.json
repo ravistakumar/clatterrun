@@ -1,0 +1,50 @@
+{
+  "name": "The dragon's dentist",
+  "ball": "🍬",
+  "colors": {
+    "wall": "#3d4a6b",
+    "wood": "#d09a5b"
+  },
+  "steps": [
+    {
+      "kind": "ramp",
+      "length": 5,
+      "steep": "medium",
+      "say": "One sweet. Just one."
+    },
+    {
+      "kind": "seesaw",
+      "color": "#e4572e",
+      "say": "The scales say: too many sweets."
+    },
+    {
+      "kind": "dominoes",
+      "count": 11,
+      "size": "small",
+      "grow": true,
+      "look": "🦷",
+      "color": "#f4efe2",
+      "say": "Every tooth, checked."
+    },
+    {
+      "kind": "windmill",
+      "look": "🪥",
+      "color": "#5cc3c1",
+      "say": "Brush in circles."
+    },
+    {
+      "kind": "cannon",
+      "look": "🔥",
+      "say": "Please don't breathe out."
+    },
+    {
+      "kind": "ramp",
+      "length": 4,
+      "steep": "medium"
+    }
+  ],
+  "finish": {
+    "look": "🐲",
+    "message": "No cavities. No survivors."
+  }
+}

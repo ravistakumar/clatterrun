@@ -1,0 +1,50 @@
+{
+  "name": "Happy birthday, Maya",
+  "ball": "🧶",
+  "colors": {
+    "wall": "#f8c8d4",
+    "wood": "#b9794a"
+  },
+  "steps": [
+    {
+      "kind": "stairs",
+      "count": 4,
+      "say": "Someone dropped the yarn."
+    },
+    {
+      "kind": "dominoes",
+      "count": 12,
+      "size": "medium",
+      "look": "🐱",
+      "tune": "G4 G4 A4 G4 C5 B4 G4 G4 A4 G4 D5 C5",
+      "say": "The choir has been practising."
+    },
+    {
+      "kind": "trampoline",
+      "count": 3,
+      "color": "#7a5cc9",
+      "say": "Nobody jumps like yarn."
+    },
+    {
+      "kind": "cradle",
+      "count": 4,
+      "look": "🎈",
+      "say": "Careful with those."
+    },
+    {
+      "kind": "ramp",
+      "length": 4,
+      "steep": "steep"
+    },
+    {
+      "kind": "bucket",
+      "look": "🍓",
+      "color": "#e4572e",
+      "say": "Strawberries, going down."
+    }
+  ],
+  "finish": {
+    "look": "🎂",
+    "message": "Happy birthday, Maya!"
+  }
+}
