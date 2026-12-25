@@ -62,7 +62,7 @@ test("MCP: makes a machine, and explains what to fix", () => {
   const r = make({ recipe: good, folder: dir });
   assert.equal(r.isError, false); assert.ok(fs.existsSync(r.content[0].text.match(/press Go: (.*)/)[1]));
   assert.match(make({ recipe: stuck, folder: dir }).content[0].text, /doesn't work yet[^]*step 2/);
-  for (const args of [undefined, null, {}, { recipe: "x" }, { recipe: good, folder: "here" }]) assert.equal(make(args).isError, true);
+  for (const args of [undefined, null, {}, { recipe: "x" }, { recipe: good, folder: "here" }, { recipe: good, folder: "//server/share" }, { recipe: good, folder: "\\\\server\\share" }]) assert.equal(make(args).isError, true);
   assert.equal(ask("tools/call", { name: "x" }).error.code, -32602);
 });
 test("MCP: answers over standard input and output, one line each", () => {
