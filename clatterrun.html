@@ -420,6 +420,7 @@ const { PARTS, WORDS } = m2;
 
 class RecipeError extends Error { constructor(problems) { super(problems.join("\n")); this.problems = problems; } }
 const MAX_STEPS = 14;
+const MAX_DOMINOES = 80;
 const KINDS = Object.keys(PARTS);
 // name: [smallest, largest, default]
 const NUMBERS = { ramp: { length: [2, 8, 4] }, stairs: { count: [2, 9, 5] }, dominoes: { count: [2, 30, 10] }, cradle: { count: [1, 5, 3] }, trampoline: { count: [1, 5, 3] } };
@@ -480,6 +481,8 @@ function parseRecipe(input) {
     if (say) s.say = say;
     return s;
   });
+  const row = steps.reduce((a, s) => a + (s?.kind === "dominoes" ? s.count : 0), 0);
+  if (row > MAX_DOMINOES) problems.push(`There are ${row} dominoes in all. Use at most ${MAX_DOMINOES} in the whole machine.`);
   const colors = {};
   for (const key of ["wall", "wood"]) if (raw.colors?.[key] !== undefined) { if (COLOR.test(raw.colors[key])) colors[key] = raw.colors[key]; else problems.push(`"${key}" in "colors" should look like "#f4e3c1".`); }
   if (problems.length) throw new RecipeError(problems);
@@ -493,7 +496,7 @@ function pitch(note) {
   return 440 * 2 ** (({ C: -9, D: -7, E: -5, F: -4, G: -2, A: 0, B: 2 }[letter] + (sign === "#" ? 1 : sign === "b" ? -1 : 0)) / 12 + Number(octave) - 4);
 }
 
-return { RecipeError, MAX_STEPS, KINDS, parseRecipe, pitch };
+return { RecipeError, MAX_STEPS, MAX_DOMINOES, KINDS, parseRecipe, pitch };
 })();
 // src/core/machine.js
 const m4 = await (async () => {
@@ -645,14 +648,15 @@ function advance(m) {
 }
 function carrier(m, s) { for (let i = s.index - 1; i >= 0; i--) if (m.stations[i].ball) return m.stations[i].ball; }
 
+const over = (m, limit = 90) => m.done || m.stopped || m.world.time >= limit;
 function run(recipe, { nudge = 0, limit = 90 } = {}) {
   const m = assemble(recipe);
   release(m, nudge);
-  while (!m.done && m.world.time < limit && !m.stopped) advance(m);
+  while (!over(m, limit)) advance(m);
   return m;
 }
 
-return { assemble, release, advance, run };
+return { assemble, release, advance, over, run };
 })();
 // src/core/check.js
 const m5 = await (async () => {
@@ -700,7 +704,7 @@ const GUIDE = `A machine is a list of steps. A ball rolls into each step, and th
 STEPS: every step has a "kind". The other fields are optional.
 - "ramp": "length" 2 to 8, "steep": "gentle", "medium" or "steep". Gives the ball speed.
 - "stairs": "count" 2 to 9. The ball bounces down.
-- "dominoes": "count" 2 to 30, "size": "small", "medium", "large" or "giant", "weight": "light", "normal" or "heavy". "grow": true makes each one 10% bigger than the last (then "count" is at most 14, and "size" is small or medium). "tune": notes like "C4 C4 D4 C4 F4 E4". Each falling domino plays the next note, so use one domino per note.
+- "dominoes": "count" 2 to 30 (at most 80 in the whole machine), "size": "small", "medium", "large" or "giant", "weight": "light", "normal" or "heavy". "grow": true makes each one 10% bigger than the last (then "count" is at most 14, and "size" is small or medium). "tune": notes like "C4 C4 D4 C4 F4 E4". Each falling domino plays the next note, so use one domino per note.
 - "cradle": "count" 1 to 5 hanging balls. The first is hit, the last swings out.
 - "trampoline": "count" 1 to 5. The ball bounces across them.
 - "seesaw": the ball rolls over the middle and it tips.
@@ -1003,9 +1007,9 @@ return { EXAMPLES };
 // src/web/app.js
 const m0 = await (async () => {
 const { parseRecipe, RecipeError } = m1;
-const { assemble, release, advance } = m4;
+const { assemble, release, advance, over } = m4;
 const { STEP } = m3;
-const { check, diagnose } = m5;
+const { diagnose } = m5;
 const { chatPrompt, changePrompt, fixPrompt } = m6;
 const { draw, focus } = m7;
 const { listen, heard, wake, mute, isMuted, tape } = m8;
@@ -1108,12 +1112,17 @@ function open(input, { key = null, shared = false, start = false } = {}) {
     // Try it out quietly first, a little at a time so the page never freezes.
     const id = ++checking, tries = [0, 1, -1, 0.5, -0.5]; let good = 0, tip = null;
     $("facts").textContent = `${recipe.name}: testing it…`;
+    let m = null, nudge;
     const next = () => {
       if (id !== checking) return;
-      const nudge = tries.shift();
+      if (m) { for (const until = performance.now() + 14; !over(m) && performance.now() < until; ) advance(m); if (over(m)) done(m); else setTimeout(next); return; }
+      nudge = tries.shift();
       if (nudge === undefined) { $("facts").textContent = `${recipe.name}: ${recipe.steps.length} steps. It worked in ${good} of 5 test runs.`; if (!shared && !given) toast(`${recipe.name} works. Press Go!`); if (tip) trouble("It works, but only just", [tip], { mild: true }); return; }
-      const r = check(recipe, [nudge]);
-      if (r.works) good++; else if (nudge === 0) { $("facts").textContent = `${recipe.name}: it doesn't work yet.`; toast("It gets stuck. Your AI can fix it."); trouble("This machine gets stuck", r.problems); return; } else tip = r.problems[0].replace("The machine stops", "With a slightly different push, it stops");
+      m = assemble(recipe); release(m, nudge); setTimeout(next);
+    };
+    const done = () => {
+      const works = m.done, why = works ? "" : diagnose(m); m = null;
+      if (works) good++; else if (nudge === 0) { $("facts").textContent = `${recipe.name}: it doesn't work yet.`; toast("It gets stuck. Your AI can fix it."); trouble("This machine gets stuck", [why]); return; } else tip = why.replace("The machine stops", "With a slightly different push, it stops");
       setTimeout(next, 30);
     };
     setTimeout(next, 60);

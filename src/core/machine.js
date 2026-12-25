@@ -146,9 +146,10 @@ export function advance(m) {
 }
 function carrier(m, s) { for (let i = s.index - 1; i >= 0; i--) if (m.stations[i].ball) return m.stations[i].ball; }
 
+export const over = (m, limit = 90) => m.done || m.stopped || m.world.time >= limit;
 export function run(recipe, { nudge = 0, limit = 90 } = {}) {
   const m = assemble(recipe);
   release(m, nudge);
-  while (!m.done && m.world.time < limit && !m.stopped) advance(m);
+  while (!over(m, limit)) advance(m);
   return m;
 }

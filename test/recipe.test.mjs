@@ -38,3 +38,9 @@ test("the guide covers every part, and the prompts carry the wish and the proble
   assert.match(chatPrompt("for my cat"), /for my cat/);
   assert.match(fixPrompt(["it stops"], { name: "z" }), /- it stops[^]*"name": "z"/);
 });
+
+test("too many dominoes in the whole machine are refused, so that a link can't freeze the page", () => {
+  const rows = (n) => ({ steps: Array.from({ length: n }, () => ({ kind: "dominoes", count: 20 })) });
+  assert.equal(parseRecipe(rows(4)).steps.length, 4);
+  fails(rows(5), /100 dominoes in all. Use at most 80/);
+});

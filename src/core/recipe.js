@@ -3,6 +3,7 @@ import { PARTS, WORDS } from "./parts.js";
 
 export class RecipeError extends Error { constructor(problems) { super(problems.join("\n")); this.problems = problems; } }
 export const MAX_STEPS = 14;
+export const MAX_DOMINOES = 80;
 export const KINDS = Object.keys(PARTS);
 // name: [smallest, largest, default]
 const NUMBERS = { ramp: { length: [2, 8, 4] }, stairs: { count: [2, 9, 5] }, dominoes: { count: [2, 30, 10] }, cradle: { count: [1, 5, 3] }, trampoline: { count: [1, 5, 3] } };
@@ -63,6 +64,8 @@ export function parseRecipe(input) {
     if (say) s.say = say;
     return s;
   });
+  const row = steps.reduce((a, s) => a + (s?.kind === "dominoes" ? s.count : 0), 0);
+  if (row > MAX_DOMINOES) problems.push(`There are ${row} dominoes in all. Use at most ${MAX_DOMINOES} in the whole machine.`);
   const colors = {};
   for (const key of ["wall", "wood"]) if (raw.colors?.[key] !== undefined) { if (COLOR.test(raw.colors[key])) colors[key] = raw.colors[key]; else problems.push(`"${key}" in "colors" should look like "#f4e3c1".`); }
   if (problems.length) throw new RecipeError(problems);

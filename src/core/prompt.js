@@ -5,7 +5,7 @@ export const GUIDE = `A machine is a list of steps. A ball rolls into each step,
 STEPS: every step has a "kind". The other fields are optional.
 - "ramp": "length" 2 to 8, "steep": "gentle", "medium" or "steep". Gives the ball speed.
 - "stairs": "count" 2 to 9. The ball bounces down.
-- "dominoes": "count" 2 to 30, "size": "small", "medium", "large" or "giant", "weight": "light", "normal" or "heavy". "grow": true makes each one 10% bigger than the last (then "count" is at most 14, and "size" is small or medium). "tune": notes like "C4 C4 D4 C4 F4 E4". Each falling domino plays the next note, so use one domino per note.
+- "dominoes": "count" 2 to 30 (at most 80 in the whole machine), "size": "small", "medium", "large" or "giant", "weight": "light", "normal" or "heavy". "grow": true makes each one 10% bigger than the last (then "count" is at most 14, and "size" is small or medium). "tune": notes like "C4 C4 D4 C4 F4 E4". Each falling domino plays the next note, so use one domino per note.
 - "cradle": "count" 1 to 5 hanging balls. The first is hit, the last swings out.
 - "trampoline": "count" 1 to 5. The ball bounces across them.
 - "seesaw": the ball rolls over the middle and it tips.

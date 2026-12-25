@@ -1,7 +1,7 @@
 import { parseRecipe, RecipeError } from "../core/recipe.js";
-import { assemble, release, advance } from "../core/machine.js";
+import { assemble, release, advance, over } from "../core/machine.js";
 import { STEP } from "../core/physics.js";
-import { check, diagnose } from "../core/check.js";
+import { diagnose } from "../core/check.js";
 import { chatPrompt, changePrompt, fixPrompt } from "../core/prompt.js";
 import { draw, focus } from "./scene.js";
 import { listen, heard, wake, mute, isMuted, tape } from "./sound.js";
@@ -104,12 +104,17 @@ function open(input, { key = null, shared = false, start = false } = {}) {
     // Try it out quietly first, a little at a time so the page never freezes.
     const id = ++checking, tries = [0, 1, -1, 0.5, -0.5]; let good = 0, tip = null;
     $("facts").textContent = `${recipe.name}: testing it…`;
+    let m = null, nudge;
     const next = () => {
       if (id !== checking) return;
-      const nudge = tries.shift();
+      if (m) { for (const until = performance.now() + 14; !over(m) && performance.now() < until; ) advance(m); if (over(m)) done(m); else setTimeout(next); return; }
+      nudge = tries.shift();
       if (nudge === undefined) { $("facts").textContent = `${recipe.name}: ${recipe.steps.length} steps. It worked in ${good} of 5 test runs.`; if (!shared && !given) toast(`${recipe.name} works. Press Go!`); if (tip) trouble("It works, but only just", [tip], { mild: true }); return; }
-      const r = check(recipe, [nudge]);
-      if (r.works) good++; else if (nudge === 0) { $("facts").textContent = `${recipe.name}: it doesn't work yet.`; toast("It gets stuck. Your AI can fix it."); trouble("This machine gets stuck", r.problems); return; } else tip = r.problems[0].replace("The machine stops", "With a slightly different push, it stops");
+      m = assemble(recipe); release(m, nudge); setTimeout(next);
+    };
+    const done = () => {
+      const works = m.done, why = works ? "" : diagnose(m); m = null;
+      if (works) good++; else if (nudge === 0) { $("facts").textContent = `${recipe.name}: it doesn't work yet.`; toast("It gets stuck. Your AI can fix it."); trouble("This machine gets stuck", [why]); return; } else tip = why.replace("The machine stops", "With a slightly different push, it stops");
       setTimeout(next, 30);
     };
     setTimeout(next, 60);
