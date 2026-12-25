@@ -2,6 +2,8 @@
 
 **Ask any AI for a chain-reaction machine. Press Go and see if it really works.**
 
+**[Open clatterrun](https://ravistakumar.github.io/clatterrun/)** on your phone or computer. Nothing to install, no account.
+
 ![A ball of yarn bounces down stairs, topples a row of cat dominoes, and ends in a birthday message](docs/demo.gif)
 
 A birthday card where a ball of yarn knocks over twelve cats that play a tune, bounces over trampolines, and opens a gate to the cake. A wake-up call for Dad with flying pancakes. Describe it to ChatGPT, Claude, Gemini or any other chatbot, and clatterrun builds the machine and sets it off.
@@ -10,11 +12,13 @@ Nothing in it is a canned animation. Every domino has weight, every ball can mis
 
 ## Make one
 
-1. Open [`clatterrun.html`](clatterrun.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+1. [Open clatterrun](https://ravistakumar.github.io/clatterrun/).
 2. Type your idea and press **Copy it for my AI**. Paste that into your chatbot.
 3. Paste the chatbot's answer back and press **Go!**
 
-Then save it as a video and send it to someone. clatterrun itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+Then save it as a video and send it to someone.
+
+The whole app is one file, so you can also keep it: open [`clatterrun.html`](clatterrun.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. clatterrun itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
 ![The clatterrun page with a machine that wakes up Dad](docs/page.png)
 
