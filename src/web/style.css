@@ -100,3 +100,5 @@ a { color: #a03212; font-weight: 700; }
 @media (min-width: 821px) { .building:not(.running) #what { display: block; position: fixed; left: calc(50% + 186px); transform: translateX(-50%); bottom: 236px; width: max-content; padding: 4px 14px; border-radius: 99px; background: #fffdf5d9; font-size: 15px; font-weight: 600; margin: 0; } }
 @media (max-width: 380px) { .building #what { font-size: 12.5px; padding: 3px 8px; } }
 @media (max-width: 820px) { .chip.back { left: -10px; } }
+/* on a computer messages come up from below, because a machine starts at the top */
+@media (min-width: 821px) { #toast { top: auto; bottom: 206px; left: calc(50% + 186px); transform: translate(-50%, 24px); } .building #toast { bottom: 236px; } #toast.on { transform: translate(-50%, 0); } body:has(#toast.on) #what { visibility: hidden; } }
