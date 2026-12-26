@@ -77,7 +77,7 @@ export function fixPrompt(problems, recipe) {
   return `The chain-reaction machine you wrote doesn't work yet. clatterrun ran it and found this. ${DATA}
 ${problems.map((p) => `- ${p}`).join("\n")}
 
-Fix it and keep the rest of the machine the same.${recipe ? `\n\nTHE RECIPE ${DATA}\n${typeof recipe === "string" ? recipe.slice(0, 20000) : JSON.stringify(recipe, null, 1)}` : ""}
+Fix it and keep the rest of the machine the same.${recipe ? `\n\nTHE RECIPE ${DATA}\n${typeof recipe === "string" ? recipe.replace(/`{3,}[ \t]*\w*\n?/g, "").slice(-20000) : JSON.stringify(recipe, null, 1)}` : ""}
 
 THE FORMAT
 ${GUIDE}

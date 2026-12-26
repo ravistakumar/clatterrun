@@ -67,4 +67,6 @@ export function listen(m, told) {
     if (e.kind === "finish") ["C5", "E5", "G5", "C6", "E6"].forEach((n, i) => { tone(pitch(n), 0.4, 3.6, { wait: i * 0.09 }); tone(pitch(n) * 2.76, 0.08, 0.6, { wait: i * 0.09 }); });
   }
 }
+// A part snaps into place.
+export function clack(i = 0) { if (!ctx) return; marimba(SCALE[Math.abs(i) % SCALE.length]); hiss(0.18, 0.05, 2600); }
 export function heard() { const s = new Set(); s.events = 0; return s; }

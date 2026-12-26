@@ -20,6 +20,8 @@ Nothing in it is a canned animation. Every domino has weight, every ball can mis
 
 Then save it as a video and send it to someone.
 
+No chatbot at hand? Press **Build it by hand** and tap parts into place: ramps, dominoes, cannons, trampolines and more. Drag them along the row to move them, or tap any part of the machine to change it. If the machine gets stuck, you see the last moment again in slow motion, and **Fix it for me** finds a small change that works. **Surprise me** makes one up.
+
 The whole app is one file, so you can also keep it: open [`clatterrun.html`](clatterrun.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. clatterrun itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
 ## How it works

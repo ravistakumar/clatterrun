@@ -24,6 +24,8 @@ export function diagnose(m) {
   const s = m.stations[m.reached], where = s.kind === "finish" ? "at the finish" : s.kind === "start" ? "at the start" : `at step ${s.index} (${s.kind})`;
   return `The machine stops ${where}: ${WHY[s.kind](s, m)}`;
 }
+// Just the reason, in one short sentence for the screen.
+export function reason(m) { const s = m.stations[m.reached], w = WHY[s.kind](s, m).split(/\. /)[0].replace(/\.$/, ""); return `${w[0].toUpperCase()}${w.slice(1)}.`; }
 export function check(recipe, nudges = NUDGES) {
   const runs = nudges.map((nudge) => run(recipe, { nudge })), first = runs[0], good = runs.filter((m) => m.done).length;
   const tips = [];
