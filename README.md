@@ -4,9 +4,9 @@
 
 **[Open clatterrun](https://ravistakumar.github.io/clatterrun/)** on your phone or computer. Nothing to install, no account.
 
-[![Someone types an idea into clatterrun, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a ball of yarn rolls down stairs and knocks over a row of dominoes shaped like cats.](docs/film.gif)](docs/film.mp4)
+[![Oranges roll into a row of books. Then someone builds a machine by hand, with a ramp, dominoes and a windmill. The ball gets stuck, the page shows where, and one tap on Fix it for me makes it work. Next they ask their AI for a birthday machine and paste its answer, and a ball of yarn knocks over twelve cats on its way to the cake.](docs/film.gif)](docs/film.mp4)
 
-<sub>35 seconds, no sound. [Sharper video](docs/film.mp4). The page is real, and the run is shown a bit faster. The chat is a mock-up, and its answer is [one of the examples](examples/birthday.json).</sub>
+<sub>54 seconds, no sound. [Sharper video](docs/film.mp4). The page is real, and the runs are shown faster than they happen. The chat is a mock-up, and its answer is [one of the examples](examples/birthday.json).</sub>
 
 A birthday card where a ball of yarn knocks over twelve cats that play a tune, bounces over trampolines, and opens a gate to the cake. A wake-up call for Dad with flying pancakes. Describe it to ChatGPT, Claude, Gemini or any other chatbot, and clatterrun builds the machine and sets it off.
 
@@ -15,10 +15,10 @@ Nothing in it is a canned animation. Every domino has weight, every ball can mis
 ## Make one
 
 1. [Open clatterrun](https://ravistakumar.github.io/clatterrun/).
-2. Type your idea and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
-3. Come back, press **Paste the answer**, then press **Go!**
-
-Then save it as a video and send it to someone.
+2. Type your idea and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens. Any other chatbot works too.
+3. Paste it into the chat and send it. The answer looks like code. That is right: copy all of it.
+4. Come back and press **Paste the answer**.
+5. Press **Go!** Then save it as a video and send it to someone.
 
 No chatbot at hand? Press **Build it by hand** and tap parts into place: ramps, dominoes, cannons, trampolines and more. Drag them along the row to move them, or tap any part of the machine to change it. If the machine gets stuck, you see the last moment again in slow motion, and **Fix it for me** finds a small change that works. **Surprise me** makes one up.
 
