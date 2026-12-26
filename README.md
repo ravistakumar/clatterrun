@@ -15,8 +15,8 @@ Nothing in it is a canned animation. Every domino has weight, every ball can mis
 ## Make one
 
 1. [Open clatterrun](https://ravistakumar.github.io/clatterrun/).
-2. Type your idea and press **Copy it for my AI**. Paste that into your chatbot. The answer looks like code. That is right: copy all of it.
-3. Paste the chatbot's answer back and press **Go!**
+2. Type your idea and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
+3. Come back, press **Paste the answer**, then press **Go!**
 
 Then save it as a video and send it to someone.
 
