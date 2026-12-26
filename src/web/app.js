@@ -81,8 +81,8 @@ function look(s, view, dt) {
   return { ...view, ...s.cam };
 }
 let last = 0;
-function tick(now) {
-  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+function tick(now) { requestAnimationFrame(tick);
+  const dt = Math.min(0.1, (now - last) / 1000); last = now; if (!film && (stage.clientWidth < 170 || stage.clientHeight < 230)) return; // no room to draw, such as while it prints
   if (show) {
     const dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(stage.clientWidth * dpr), H = Math.round(stage.clientHeight * dpr), wide = innerWidth > 820;
     if (stage.width !== W || stage.height !== H) { stage.width = W; stage.height = H; if (!show.running) show.cam = null; }
@@ -92,7 +92,6 @@ function tick(now) {
   }
   document.body.classList.toggle("running", !!show?.running);
   if (film) film.tick(dt, now);
-  requestAnimationFrame(tick);
 }
 
 // Opens a machine from an object or a chatbot's answer.
