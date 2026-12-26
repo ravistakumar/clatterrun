@@ -4,7 +4,9 @@
 
 **[Open clatterrun](https://ravistakumar.github.io/clatterrun/)** on your phone or computer. Nothing to install, no account.
 
-![A ball of yarn bounces down stairs, topples a row of cat dominoes, and ends in a birthday message](docs/demo.gif)
+[![Someone types an idea into clatterrun, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a ball of yarn rolls down stairs and knocks over a row of dominoes shaped like cats.](docs/film.gif)](docs/film.mp4)
+
+<sub>35 seconds, no sound. [Sharper video](docs/film.mp4). The page is real, and the run is shown a bit faster. The chat is a mock-up, and its answer is [one of the examples](examples/birthday.json).</sub>
 
 A birthday card where a ball of yarn knocks over twelve cats that play a tune, bounces over trampolines, and opens a gate to the cake. A wake-up call for Dad with flying pancakes. Describe it to ChatGPT, Claude, Gemini or any other chatbot, and clatterrun builds the machine and sets it off.
 
@@ -13,14 +15,23 @@ Nothing in it is a canned animation. Every domino has weight, every ball can mis
 ## Make one
 
 1. [Open clatterrun](https://ravistakumar.github.io/clatterrun/).
-2. Type your idea and press **Copy it for my AI**. Paste that into your chatbot.
+2. Type your idea and press **Copy it for my AI**. Paste that into your chatbot. The answer looks like code. That is right: copy all of it.
 3. Paste the chatbot's answer back and press **Go!**
 
 Then save it as a video and send it to someone.
 
 The whole app is one file, so you can also keep it: open [`clatterrun.html`](clatterrun.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. clatterrun itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
-![The clatterrun page with a machine that wakes up Dad](docs/page.png)
+## How it works
+
+```mermaid
+flowchart TD
+    A[Your idea] --> B[Your AI writes<br/>a small recipe]
+    B --> C[clatterrun<br/>runs it five times with real physics]
+    C -->|good| D[Press Go, send it to someone]
+    C -->|a problem| E[A message to paste<br/>back to your AI]
+    E --> B
+```
 
 ## Let your AI agent do all of it
 
@@ -50,6 +61,9 @@ It exits with 0 when the machine works and 1 when the recipe needs changes, and 
 
 ## What a recipe looks like
 
+<details>
+<summary>See a complete example</summary>
+
 This is all the AI has to write:
 
 ```json
@@ -67,6 +81,8 @@ This is all the AI has to write:
 ```
 
 There are nine parts: ramp, stairs, dominoes, cradle, trampoline, seesaw, windmill, bucket and cannon. Dominoes can play a tune, and a row that grows can bring down giants. The full format is in the [guide the AI reads](skills/clatterrun/SKILL.md), and there are five machines to start from in [`examples`](examples).
+
+</details>
 
 ## Good to know
 
